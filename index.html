@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase 1: Proyecto Cómic Interactivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            color: #4ecdc4;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .timeline {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .time {
+            flex: 0 0 120px;
+            background: #ffd93d;
+            color: #333;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-right: 20px;
+            height: fit-content;
+        }
+        
+        .content {
+            flex: 1;
+        }
+        
+        h2 {
+            color: #6c5ce7;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        h3 {
+            color: #fd79a8;
+            margin-bottom: 10px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #a29bfe;
+        }
+        
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        li:before {
+            content: "✨";
+            margin-right: 10px;
+        }
+        
+        .example-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .resource-item {
+            background: #74b9ff;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-item:hover {
+            transform: translateY(-5px);
+            background: #0984e3;
+        }
+        
+        .code-block {
+            background: #2d3436;
+            color: #dfe6e9;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.3em;
+            background-position: 0 88%;
+            padding: 0 2px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #fd79a8;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .time {
+                margin-right: 0;
+                margin-bottom: 15px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📖 Clase 1: Diseña tu Cómic Interactivo</h1>
+            <p class="subtitle">Planificación y creación de personajes para tu historia</p>
+            <p><strong>Duración:</strong> 2 horas | <strong>Objetivo:</strong> Tener el guión y personajes listos</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="time">0:00 - 0:20</div>
+                <div class="content">
+                    <h2><span class="step-number">1</span> Lluvia de Ideas</h2>
+                    <p>Piensa en el tema principal de tu cómic. Elige una de estas opciones o crea tu propia idea:</p>
+                    <div class="resources">
+                        <div class="resource-item">El día que mi mascota habló</div>
+                        <div class="resource-item">El misterio del objeto perdido</div>
+                        <div class="resource-item">Un descubrimiento mágico</div>
+                        <div class="resource-item">Una aventura en el espacio</div>
+                    </div>
+                    <div class="example-box">
+                        <strong>Ejemplo:</strong> "El día que mi mascota habló" - Un niño descubre que su perro puede hablar y juntos resuelven un misterio en el vecindario.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="time">0:20 - 0:50</div>
+                <div class="content">
+                    <h2><span class="step-number">2</span> Crear el Guión</h2>
+                    <p>Divide tu historia en 4-6 viñetas. Para cada viñeta, define:</p>
+                    <ul>
+                        <li><strong>Escenario:</strong> ¿Dónde sucede la acción?</li>
+                        <li><strong>Personajes:</strong> ¿Quiénes aparecen?</li>
+                        <li><strong>Acción o diálogo:</strong> ¿Qué sucede o qué se dice?</li>
+                    </ul>
+                    
+                    <div class="example-box">
+                        <h3>Ejemplo de guión para "El misterio del sandwich desaparecido":</h3>
+                        <p><strong>Viñeta 1:</strong> Cocina - Niño preparando su sandwich favorito</p>
+                        <p><strong>Viñeta 2:</strong> Cocina - Niño se da vuelta y el sandwich desaparece</p>
+                        <p><strong>Viñeta 3:</strong> Sala - Niño investiga, encuentra migajas</p>
+                        <p><strong>Viñeta 4:</strong> Jardín - Descubre a su hermano menor comiendo el sandwich</p>
+                        <p><strong>Viñeta 5:</strong> Jardín - Hermano se disculpa, comparten otro sandwich</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="time">0:50 - 1:20</div>
+                <div class="content">
+                    <h2><span class="step-number">3</span> Diseñar Personajes</h2>
+                    <p>Crea al menos 2 personajes para tu historia. Para cada uno:</p>
+                    <ul>
+                        <li>Dibújalos en papel o directamente en Scratch</li>
+                        <li>Piensa en su personalidad</li>
+                        <li>Define cómo se verán en diferentes poses (normal, sorprendido, feliz)</li>
+                    </ul>
+                    
+                    <div class="code-block">
+// En Scratch: Para crear un personaje
+1. Haz clic en "Elegir un Sprite"
+2. Selecciona "Dibujar" para crear tu propio personaje
+3. Usa las herramientas de dibujo (líneas, círculos, relleno)
+4. Guarda con un nombre descriptivo: "Protagonista", "Villano", etc.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="time">1:20 - 2:00</div>
+                <div class="content">
+                    <h2><span class="step-number">4</span> Crear Fondos en Scratch</h2>
+                    <p>Diseña los escenarios para cada viñeta de tu historia:</p>
+                    <ul>
+                        <li>Crea un fondo diferente para cada viñeta</li>
+                        <li>Usa el editor de pintura de Scratch o sube imágenes</li>
+                        <li>Nombra cada fondo según la viñeta: "Viñeta1", "Viñeta2", etc.</li>
+                    </ul>
+                    
+                    <div class="code-block">
+// En Scratch: Para crear fondos
+1. Haz clic en "Escenarios" (abajo a la derecha)
+2. Selecciona "Subir fondo" o "Pintar"
+3. Dibuja o importa la imagen para cada viñeta
+4. Nombra cada fondo de manera organizada
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Consejo:</strong> Mantén los fondos simples pero expresivos. No necesitas muchos detalles, solo los elementos esenciales para entender la escena.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>📋 Lista de Verificación de la Clase 1</h2>
+            <p>Al final de esta sesión, debes tener:</p>
+            <ul>
+                <li>✅ Tema de historia seleccionado</li>
+                <li>✅ Guión completo de 4-6 viñetas</li>
+                <li>✅ Diseño de al menos 2 personajes</li>
+                <li>✅ Fondos creados para cada viñeta</li>
+                <li>✅ Todos los elementos guardados en tu proyecto Scratch</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>💡 Consejos para el Éxito</h2>
+            <ul>
+                <li><strong>Mantén tu historia simple:</strong> Es mejor una historia corta bien contada que una compleja incompleta</li>
+                <li><strong>Usa nombres descriptivos:</strong> Así será más fácil organizar tu proyecto</li>
+                <li><strong>Guarda frecuentemente:</strong> No querrás perder tu trabajo por un error técnico</li>
+                <li><strong>Pide feedback:</strong> Comparte tu idea con un compañero para mejorarla</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2>🎯 Próxima Clase</h2>
+            <p>En la siguiente sesión programaremos:</p>
+            <ul>
+                <li>Movimiento y control de personajes</li>
+                <li>Programación de diálogos</li>
+                <li>Creación del botón "Siguiente"</li>
+                <li>Transiciones entre viñetas</li>
+            </ul>
+            <div class="example-box">
+                <strong>Preparación:</strong> Si terminas antes, puedes empezar a programar cómo se mostrarán y ocultarán tus personajes usando los bloques "mostrar" y "ocultar".
+            </div>
+        </div>
+    </div>
+</body>
+</html>
